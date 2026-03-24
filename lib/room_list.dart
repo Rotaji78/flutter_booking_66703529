@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'booking_page.dart';
 import 'booking_list.dart';
-import 'Login.dart';
+import 'home_page.dart';
 
 //////////////////////////////////////////////////////////////
 // API URL
@@ -83,6 +83,7 @@ class _RoomListState extends State<RoomList> {
       ////////////////////////////////////////////////////////
       appBar: AppBar(
         title: const Text("Meeting Room Booking"),
+
         actions: [
           Text("${widget.name}"), // ✅ แสดงชื่อผู้ใช้ที่ Login เข้ามา
           const SizedBox(width: 20),
@@ -102,7 +103,7 @@ class _RoomListState extends State<RoomList> {
             onPressed: () {
               Navigator.pushAndRemoveUntil(
                 context,
-                MaterialPageRoute(builder: (context) => const LoginPage()),
+                MaterialPageRoute(builder: (context) => const HomePage()),
                 (route) => false,
               );
             },
