@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-const String baseUrl = "http://localhost/flutter_booking_41970137/php_api/";
-const String imageUrl = "http://localhost/flutter_booking_41970137/php_api/images/";
+const String baseUrl = "http://localhost/flutter_booking_66703529/php_api/";
+const String imageUrl = "http://localhost/flutter_booking_66703529/php_api/images/";
 
 class BookingList extends StatefulWidget {
 

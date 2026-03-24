@@ -56,7 +56,7 @@ class _AddProductPageState extends State<AddRoomPage> {
     }
 
     final url = Uri.parse(
-      "http://localhost/flutter_booking_41970137_login/php_api/insert_room.php",
+      "http://localhost/flutter_booking_66703529/php_api/insert_room.php",
     );
 
     var request = http.MultipartRequest('POST', url);

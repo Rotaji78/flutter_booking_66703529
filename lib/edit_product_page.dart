@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'dart:io';
 
 const String baseUrl =
-    "http://127.0.0.1/flutter_booking_41970137_login/php_api/";
+    "http://127.0.0.1/flutter_booking_66703529/php_api/";
 
 class EditProductPage extends StatefulWidget {
   final dynamic product;
