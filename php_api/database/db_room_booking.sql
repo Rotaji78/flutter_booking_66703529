@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 17, 2026 at 08:13 AM
+-- Generation Time: Mar 24, 2026 at 07:57 AM
 -- Server version: 10.4.27-MariaDB
 -- PHP Version: 8.1.12
 
@@ -20,6 +20,28 @@ SET time_zone = "+00:00";
 --
 -- Database: `db_room_booking`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `admin`
+--
+
+CREATE TABLE `admin` (
+  `id` int(11) NOT NULL,
+  `firstname` varchar(50) NOT NULL,
+  `lastname` varchar(50) NOT NULL,
+  `username` varchar(20) NOT NULL,
+  `password` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `admin`
+--
+
+INSERT INTO `admin` (`id`, `firstname`, `lastname`, `username`, `password`) VALUES
+(1, 'มานะ', 'ดีใจมาก', 'admin', '1234'),
+(2, 'เมษา', 'คนดี', 'mesa', '1234');
 
 -- --------------------------------------------------------
 
@@ -43,7 +65,32 @@ CREATE TABLE `bookings` (
 INSERT INTO `bookings` (`id`, `room_id`, `user_name`, `booking_date`, `start_time`, `end_time`) VALUES
 (2, 1, 'นงเยาว์ สอนจะโปะ', '2026-03-10', '09:00:00', '12:00:00'),
 (3, 1, 'มะลิรัตน์ เกิดทองดี', '2026-03-19', '10:00:00', '12:00:00'),
-(4, 2, 'สุวิทย์ เกิดทอง', '2026-03-20', '09:00:00', '12:00:00');
+(4, 2, 'สุวิทย์ เกิดทอง', '2026-03-20', '09:00:00', '12:00:00'),
+(5, 2, 'Somchai Jaidee', '2026-03-19', '09:00:00', '12:30:00'),
+(6, 1, 'Somchai Jaidee', '2026-03-26', '09:00:00', '12:00:00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `employees`
+--
+
+CREATE TABLE `employees` (
+  `employee_id` int(11) NOT NULL,
+  `first_name` varchar(50) DEFAULT NULL,
+  `last_name` varchar(50) DEFAULT NULL,
+  `phone` varchar(15) DEFAULT NULL,
+  `username` varchar(50) DEFAULT NULL,
+  `password` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `employees`
+--
+
+INSERT INTO `employees` (`employee_id`, `first_name`, `last_name`, `phone`, `username`, `password`) VALUES
+(1, 'Somchai', 'Jaidee', '0812345678', 'admin', '1234'),
+(2, 'Mesa', 'Wongsa', '0898765432', 'mesa', '1234');
 
 -- --------------------------------------------------------
 
@@ -75,11 +122,23 @@ INSERT INTO `rooms` (`id`, `room_name`, `capacity`, `location`, `image`) VALUES
 --
 
 --
+-- Indexes for table `admin`
+--
+ALTER TABLE `admin`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- Indexes for table `bookings`
 --
 ALTER TABLE `bookings`
   ADD PRIMARY KEY (`id`),
   ADD KEY `room_id` (`room_id`);
+
+--
+-- Indexes for table `employees`
+--
+ALTER TABLE `employees`
+  ADD PRIMARY KEY (`employee_id`);
 
 --
 -- Indexes for table `rooms`
@@ -92,10 +151,16 @@ ALTER TABLE `rooms`
 --
 
 --
+-- AUTO_INCREMENT for table `admin`
+--
+ALTER TABLE `admin`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `rooms`
