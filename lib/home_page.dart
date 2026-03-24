@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 // import หน้าอื่น
 import 'booking_list.dart';
+import 'login_admin.dart';
 import 'Login.dart';
 
 
@@ -74,7 +75,7 @@ class HomePage extends StatelessWidget {
                 // 🔹 เปิดหน้าใหม่ (Page2)
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const BookingList()),
+                  MaterialPageRoute(builder: (_) => const LoginAdmin()),
                 );
               },
             ),
